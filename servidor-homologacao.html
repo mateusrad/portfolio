@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor de Homologação — Estudo de Caso | Mateus Simões da Rosa</title>
+    <meta name="description" content="Servidor Linux doméstico para homologar projetos Django: deploy automático pelo GitHub Actions, PostgreSQL, monitoramento com alertas no celular e backup com restauração testada, sem nenhuma porta aberta no roteador.">
+    <link rel="canonical" href="https://portfolio.msr-dev.com.br/servidor-homologacao.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Servidor de Homologação — Estudo de Caso | Mateus Simões da Rosa">
+    <meta property="og:description" content="Deploy automático, PostgreSQL, monitoramento com alertas e backup com restauração testada num servidor Linux em casa, sem nenhuma porta aberta no roteador.">
+    <meta property="og:image" content="https://portfolio.msr-dev.com.br/img/servidor/og-image.jpg">
+    <meta property="og:url" content="https://portfolio.msr-dev.com.br/servidor-homologacao.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="seal" href="index.html" aria-label="Início">
+            <img src="img/logo-amber.png" width="148" height="121" alt="Logo Mateus Simões da Rosa" class="seal__logo">
+        </a>
+        <nav class="topnav" aria-label="Navegação principal">
+            <a href="index.html#projetos"><span>←</span> Voltar ao Portfólio</a>
+        </nav>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <section class="hero" id="topo">
+        <div class="hero__grid-overlay" aria-hidden="true"></div>
+        <div class="hero__inner">
+            <p class="eyebrow">FOLHA Nº 01 — DETALHES DO PROJETO</p>
+            <h1 class="hero__name">Servidor de Homologação</h1>
+            <svg class="hero__line" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true">
+                <path id="hero-line-path" d="M0,6 L400,6" />
+            </svg>
+            <p class="hero__role">Deploy, Monitoramento e Backup num Servidor Linux em Casa</p>
+            <p class="hero__pitch">Montei e opero um servidor Linux em casa para hospedar as versões de teste dos
+                meus projetos Django, com deploy automático pelo GitHub Actions, PostgreSQL, monitoramento com alertas
+                no celular e backup com restauração testada. Não é produção: roda só com dados fictícios. O objetivo
+                foi aprender a <strong>operar</strong> um sistema, e não só a escrever código.</p>
+
+            <div class="titleblock titleblock--alt" role="group" aria-label="Ficha técnica">
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Aplicação</span>
+                    <span class="titleblock__value">Homologação dos Meus Projetos</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Tipo</span>
+                    <span class="titleblock__value">Infraestrutura / DevOps</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Stack</span>
+                    <span class="titleblock__value">Ubuntu / Docker / Prometheus</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Status</span>
+                    <span class="titleblock__value">Em Operação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner reveal">
+            <p class="sheet__tag">FOLHA Nº 02 — O DESAFIO</p>
+            <h2>O que acontece depois do código</h2>
+            <p class="sheet__text">
+                Eu escrevia projetos Django, mas só os via rodando na minha máquina. Faltava saber o que acontece
+                depois: como publicar, como saber que o sistema caiu, como voltar de uma falha e como não perder dados.
+            </p>
+            <p class="sheet__text">
+                Queria praticar tudo isso sem pagar nuvem e sem arriscar dado de ninguém. A resposta foi um servidor
+                em casa, tratado com o cuidado de um ambiente de verdade: todo projeto passa por ele antes de chegar
+                a um cliente.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 03 — A SOLUÇÃO</p>
+            <h2>Arquitetura e Decisões</h2>
+            <p class="sheet__text">
+                Acesso privado por VPN, deploy automático com o mínimo de permissão, um banco por projeto,
+                monitoramento com alertas e backup em dois lugares. O diagrama mostra como as partes se ligam.
+            </p>
+
+            <div class="desktop-feature">
+                <a href="img/servidor/arquitetura.svg" target="_blank" rel="noopener" aria-label="Abrir o diagrama em tamanho cheio">
+                    <img src="img/servidor/arquitetura.svg" width="1200" height="830" alt="Diagrama da arquitetura: acesso pela VPN, demonstração pública temporária, deploy pelo GitHub Actions, monitoramento, backup e discos" loading="lazy">
+                </a>
+                <h3>Visão Geral</h3>
+                <p>Três caminhos chegam aos apps: o meu acesso pela VPN, a demonstração pública temporária e o
+                    deploy automático. Monitoramento e backup rodam ao lado, com alertas e cópias saindo para fora de
+                    casa. Toque no diagrama para ampliar.</p>
+            </div>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <h3>Acesso por VPN, sem porta aberta</h3>
+                    <p>O servidor só responde pela rede privada (Tailscale). Para mostrar um projeto a alguém de fora,
+                        abro um túnel temporário que expõe só as rotas listadas, com a área administrativa bloqueada,
+                        e fecho depois. Abrir portas no roteador deixaria o servidor de casa exposto à internet
+                        inteira.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Deploy com privilégio mínimo</h3>
+                    <p>O GitHub Actions roda os testes e, só na branch principal, dispara o deploy num runner instalado
+                        no servidor. Esse runner não tem acesso amplo: só pode executar o script de deploy de cada
+                        projeto, que valida o identificador exato do commit recebido.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Um banco e um usuário por projeto</h3>
+                    <p>Cada projeto só enxerga o próprio banco no PostgreSQL. O superusuário só entra pelo acesso
+                        local do servidor, nunca pela rede.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Backup que eu já restaurei</h3>
+                    <p>Cópia diária, criptografada e versionada, num disco dedicado e na nuvem. A cópia na nuvem não
+                        pode ser apagada com as credenciais do servidor, e um teto de tamanho limita o custo. A
+                        restauração foi testada dos dois lados, comparando o conteúdo.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Monitoramento que também é monitorado</h3>
+                    <p>Prometheus coleta, Grafana mostra e o Alertmanager avisa no Telegram. Se o próprio
+                        monitoramento cair, um vigia externo percebe: o servidor avisa a um serviço de fora a cada
+                        5 minutos, e o alerta sai de lá quando os avisos param.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Painel como código</h3>
+                    <p>O painel do Grafana é gerado por um script Python versionado no Git. Assim dá para recriar o
+                        painel e revisar cada mudança, em vez de clicar e esquecer o que foi alterado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 04 — O PAINEL EM FUNCIONAMENTO</p>
+            <h2>O servidor visto pelo Grafana</h2>
+            <p class="sheet__text">
+                Prints de 07/12/2026, depois de 4,4 dias ligado sem interrupção. Os nomes dos bancos de dados de cada
+                projeto foram desfocados.
+            </p>
+
+            <div class="desktop-feature">
+                <img src="img/servidor/visao-geral.webp" width="1200" height="850" alt="Painel do Grafana com tempo ligado, CPU, memória, backup e banco de dados" loading="lazy">
+                <h3>Visão Geral</h3>
+                <p>Estado atual do servidor, situação do último backup (local e na nuvem) e o PostgreSQL, com o
+                    tamanho e as transações de cada banco.</p>
+            </div>
+
+            <div class="desktop-feature">
+                <img src="img/servidor/discos.webp" width="1200" height="830" alt="Painel dos discos com uso, saúde SMART, temperatura e tempo de vida" loading="lazy">
+                <h3>Discos</h3>
+                <p>Uso, saúde SMART (o autodiagnóstico do disco), temperatura e tempo de vida. O disco de dados é um
+                    HD reaproveitado, com cerca de 9 anos de uso, que já remapeou 3 setores defeituosos. O número está
+                    estável, mas é sinal de desgaste: por isso aparece em amarelo, há um alerta para qualquer setor
+                    novo e nada fica só nesse disco.</p>
+            </div>
+
+            <div class="desktop-feature">
+                <img src="img/servidor/historico.webp" width="1200" height="623" alt="Histórico de 24 horas com temperaturas, rede, uso e atividade dos discos" loading="lazy">
+                <h3>Histórico de 24 Horas</h3>
+                <p>Temperaturas, tráfego de rede, uso e atividade dos discos ao longo do dia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 05 — INCIDENTE REAL</p>
+            <h2>Queda de energia (03/12/2026)</h2>
+            <p class="sheet__text">
+                <strong>Sintoma:</strong> todos os painéis do Grafana mostravam "sem dados".
+            </p>
+            <p class="sheet__text">
+                <strong>Investigação:</strong> o Grafana estava saudável; o problema era o Prometheus, que não estava
+                rodando. O servidor tinha reiniciado depois de uma queda de energia, e os outros containers voltaram,
+                menos esse. O vigia externo avisou três minutos depois da queda. O que faltou foi alguém agir nas três
+                horas seguintes.
+            </p>
+            <p class="sheet__text">
+                <strong>Causa:</strong> o Docker registrou o container como encerrado e não tentou reiniciá-lo,
+                apesar da política de reinício. Não encontrei a causa real, e registrei isso como está.
+            </p>
+            <p class="sheet__text">
+                <strong>Correção e prevenção:</strong> subi o container e criei um serviço do systemd que, depois de
+                cada boot, religa os serviços de infraestrutura que ficaram parados. No mesmo incidente, descobri que o
+                disco de backup entra em repouso e some das métricas de saúde; ajustei o painel para mostrar o último
+                valor lido, sem criar falso alarme.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 06 — RESULTADOS</p>
+            <h2>O que está rodando e o que aprendi</h2>
+            <p class="sheet__text">
+                Cinco projetos Django em homologação, cada um com banco e usuário próprios, três deles com deploy
+                automático pelo GitHub Actions. Backup completo em cerca de 20 segundos, local e na nuvem, com
+                restauração verificada. Mais de 15 regras de alerta (disco, backup, banco, containers e certificado).
+                E nenhuma porta aberta no roteador.
+            </p>
+            <p class="sheet__text">
+                Aprendi que um sistema em funcionamento falha de formas que o código não prevê, como um disco que dorme
+                ou um container que não volta, e que monitorar e documentar o que não entendi faz parte do trabalho.
+                Segurança é decidir o que <em>não</em> dar acesso, e não só o que proteger.
+            </p>
+
+            <ul class="stacklist">
+                <li>Ubuntu Server</li>
+                <li>Docker / Compose</li>
+                <li>Caddy</li>
+                <li>PostgreSQL</li>
+                <li>Prometheus / Grafana / Alertmanager</li>
+                <li>GitHub Actions (runner self-hosted)</li>
+                <li>restic / AWS S3</li>
+                <li>Tailscale</li>
+                <li>systemd / Bash</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="stamp">
+    <div class="stamp__inner">
+        <img src="img/logo-light.png" width="148" height="121" alt="Selo Mateus Simões da Rosa" class="stamp__logo">
+        <p>Desenvolvido por Mateus Simões da Rosa · Lages, SC · <span id="ano">2026</span></p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7539add96ed4b80a56f3465349fbc16"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

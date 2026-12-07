@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-size: 12.5px; fill: #1e293b; text-anchor: middle; }
+      .b { font-size: 13.5px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .rot { font-size: 11.5px; fill: #475569; text-anchor: middle; font-style: italic; }
+      .ext { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .rede { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.5; }
+      .app { fill: #dcfce7; stroke: #22c55e; stroke-width: 1.5; }
+      .dado { fill: #ede9fe; stroke: #8b5cf6; stroke-width: 1.5; }
+      .ops { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1.5; }
+      .srv { fill: #fafafa; stroke: #334155; stroke-width: 2; stroke-dasharray: 8 5; }
+      .seta { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#seta); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="830" fill="#ffffff"/>
+  <text x="600" y="38" class="b" style="font-size:20px">Servidor doméstico de homologação: visão geral</text>
+  <text x="600" y="60" class="rot" style="font-style:normal">Acesso, deploy automático, monitoramento e backup. Dados de teste, sem portas abertas no roteador.</text>
+
+  <!-- Caixa do servidor -->
+  <rect x="440" y="80" width="560" height="705" rx="14" class="srv"/>
+  <text x="720" y="100" class="rot" style="font-style:normal">Servidor Linux (Ubuntu Server) com Docker</text>
+
+  <!-- Faixa 1: acesso privado -->
+  <rect x="30" y="115" width="160" height="80" rx="10" class="ext"/>
+  <text x="110" y="150" class="b">Você</text><text x="110" y="170" class="t">PC ou celular</text>
+  <rect x="240" y="115" width="170" height="80" rx="10" class="rede"/>
+  <text x="325" y="150" class="b">Tailscale</text><text x="325" y="170" class="t">VPN privada</text>
+  <rect x="460" y="115" width="160" height="80" rx="10" class="rede"/>
+  <text x="540" y="145" class="b">Caddy (privado)</text><text x="540" y="164" class="t">proxy reverso, HTTPS</text><text x="540" y="180" class="t">só dentro da VPN</text>
+  <path d="M190,155 H240" class="seta"/><path d="M410,155 H460" class="seta"/>
+
+  <rect x="650" y="115" width="160" height="80" rx="10" class="app"/>
+  <text x="730" y="145" class="b">Apps Django</text><text x="730" y="164" class="t">em containers,</text><text x="730" y="180" class="t">um por projeto</text>
+  <rect x="840" y="115" width="140" height="80" rx="10" class="dado"/>
+  <text x="910" y="145" class="b">PostgreSQL</text><text x="910" y="164" class="t">um banco e um</text><text x="910" y="180" class="t">usuário por projeto</text>
+  <path d="M620,155 H650" class="seta"/><path d="M810,155 H840" class="seta"/>
+
+  <!-- Faixa 2: demonstração pública -->
+  <rect x="30" y="300" width="160" height="80" rx="10" class="ext"/>
+  <text x="110" y="335" class="b">Visitante</text><text x="110" y="355" class="t">(demonstração)</text>
+  <rect x="240" y="300" width="170" height="80" rx="10" class="rede"/>
+  <text x="325" y="328" class="b">Tailscale Funnel</text><text x="325" y="347" class="t">aberto só durante</text><text x="325" y="363" class="t">a demonstração</text>
+  <rect x="460" y="300" width="160" height="80" rx="10" class="rede"/>
+  <text x="540" y="328" class="b">Caddy (público)</text><text x="540" y="347" class="t">só rotas listadas,</text><text x="540" y="363" class="t">/admin bloqueado</text>
+  <path d="M190,340 H240" class="seta"/><path d="M410,340 H460" class="seta"/>
+  <path d="M620,330 L715,197" class="seta"/>
+
+  <!-- Faixa 3: deploy -->
+  <rect x="30" y="505" width="160" height="80" rx="10" class="ext"/>
+  <text x="110" y="540" class="b">GitHub</text><text x="110" y="560" class="t">push na main</text>
+  <rect x="240" y="505" width="170" height="80" rx="10" class="ext"/>
+  <text x="325" y="540" class="b">GitHub Actions</text><text x="325" y="560" class="t">roda os testes</text>
+  <rect x="460" y="505" width="160" height="80" rx="10" class="ops"/>
+  <text x="540" y="533" class="b">Runner no servidor</text><text x="540" y="552" class="t">sem sudo geral;</text><text x="540" y="568" class="t">só roda o deploy</text>
+  <path d="M190,545 H240" class="seta"/><path d="M410,545 H460" class="seta"/>
+  <path d="M620,525 L760,197" class="seta"/>
+  <text x="724" y="350" class="rot" transform="rotate(-67 724 350)">deploy por SHA validado</text>
+
+  <!-- Monitoramento e backup -->
+  <rect x="705" y="420" width="275" height="90" rx="10" class="ops"/>
+  <text x="842" y="450" class="b">Monitoramento</text>
+  <text x="842" y="470" class="t">Prometheus · Grafana · Alertmanager</text>
+  <text x="842" y="488" class="t">alertas de disco, backup e banco</text>
+
+  <rect x="705" y="570" width="275" height="90" rx="10" class="ops"/>
+  <text x="842" y="600" class="b">Backup diário (restic)</text>
+  <text x="842" y="620" class="t">cópia local + cópia fora de casa</text>
+  <text x="842" y="638" class="t">restauração testada</text>
+
+  <rect x="460" y="690" width="520" height="70" rx="10" class="dado"/>
+  <text x="720" y="720" class="b">Discos</text>
+  <text x="720" y="740" class="t">SSD do sistema · HD de dados · HD de backup (dorme quando ocioso)</text>
+
+  <!-- Externos de alerta e nuvem -->
+  <rect x="1030" y="420" width="150" height="60" rx="10" class="ext"/>
+  <text x="1105" y="446" class="b">Telegram</text><text x="1105" y="464" class="t">alertas no celular</text>
+  <rect x="1030" y="510" width="150" height="60" rx="10" class="ext"/>
+  <text x="1105" y="536" class="b">Vigia externo</text><text x="1105" y="554" class="t">healthchecks.io</text>
+  <rect x="1030" y="600" width="150" height="60" rx="10" class="ext"/>
+  <text x="1105" y="626" class="b">Nuvem (AWS S3)</text><text x="1105" y="644" class="t">versionada</text>
+  <path d="M980,450 H1030" class="seta"/>
+  <path d="M980,545 H1030" class="seta"/>
+  <path d="M1105,510 V482" class="seta"/>
+  <path d="M980,625 H1030" class="seta"/>
+  <text x="1105" y="680" class="rot">avisa se o servidor ficar mudo</text>
+
+  <!-- Legenda -->
+  <g transform="translate(30,640)">
+    <rect width="14" height="14" class="rede"/><text x="22" y="12" class="t" style="text-anchor:start">Rede e acesso</text>
+    <rect y="24" width="14" height="14" class="app"/><text x="22" y="36" class="t" style="text-anchor:start">Aplicações</text>
+    <rect y="48" width="14" height="14" class="dado"/><text x="22" y="60" class="t" style="text-anchor:start">Dados e discos</text>
+    <rect y="72" width="14" height="14" class="ops"/><text x="22" y="84" class="t" style="text-anchor:start">Operação</text>
+    <rect y="96" width="14" height="14" class="ext"/><text x="22" y="108" class="t" style="text-anchor:start">Fora do servidor</text>
+  </g>
+</svg>
