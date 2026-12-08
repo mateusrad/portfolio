@@ -578,6 +578,11 @@ ul { list-style: none; margin: 0; padding: 0; }
     margin-bottom: var(--space-4);
 }
 .desktop-grid .desktop-feature { margin-bottom: 0; }
+/* Tres cards por linha no computador, sem sobrar um sozinho; um por linha no celular */
+.desktop-grid--tres { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) {
+    .desktop-grid--tres { grid-template-columns: 1fr; }
+}
 
 .mobile-showcase {
     display: grid;
@@ -628,6 +633,29 @@ ul { list-style: none; margin: 0; padding: 0; }
 .mobile-showcase--seis { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) {
     .mobile-showcase--seis { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+}
+/* Pagina completa lado a lado: cada quadro rola por dentro (computador maior, celular menor) */
+.page-compare {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    margin-bottom: var(--space-3);
+}
+.page-compare .desktop-feature { margin-bottom: 0; }
+.page-compare .desktop-feature h3 { margin-bottom: var(--space-2); }
+.page-frame {
+    max-height: 75vh;
+    overflow-y: auto;
+    border: 2px solid var(--bp-line-faint);
+    border-radius: 4px;
+    background-color: var(--bp-bg-deep);
+}
+.page-frame:focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 2px; }
+.page-frame img { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+@media (max-width: 640px) {
+    .page-compare { grid-template-columns: 3fr 2fr; gap: var(--space-2); }
+    .page-frame { max-height: 65vh; }
 }
 .mobile-hero {
     max-width: 320px;

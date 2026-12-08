@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Ateliê da Lu — Estudo de Caso | Mateus Simões da Rosa</title>
+    <meta name="description" content="Landing page em WordPress para uma confeitaria fictícia: cardápio editável sem código, encomenda pelo WhatsApp sem guardar dados e servidor próprio na AWS com HTTPS, segurança e backup.">
+    <link rel="canonical" href="https://portfolio.msr-dev.com.br/doce-atelie.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Doce Ateliê da Lu — Estudo de Caso | Mateus Simões da Rosa">
+    <meta property="og:description" content="Landing page em WordPress com cardápio que a dona edita sozinha, sem código, e encomenda direto no WhatsApp, sem guardar dados no site.">
+    <meta property="og:image" content="https://portfolio.msr-dev.com.br/img/doceatelie/og-image.jpg">
+    <meta property="og:url" content="https://portfolio.msr-dev.com.br/doce-atelie.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="seal" href="index.html" aria-label="Início">
+            <img src="img/logo-amber.png" width="148" height="121" alt="Logo Mateus Simões da Rosa" class="seal__logo">
+        </a>
+        <nav class="topnav" aria-label="Navegação principal">
+            <a href="index.html#projetos"><span>←</span> Voltar ao Portfólio</a>
+        </nav>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <section class="hero" id="topo">
+        <div class="hero__grid-overlay" aria-hidden="true"></div>
+        <div class="hero__inner">
+            <p class="eyebrow">FOLHA Nº 01 — DETALHES DO PROJETO</p>
+            <h1 class="hero__name">Doce Ateliê da Lu (demo)</h1>
+            <svg class="hero__line" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true">
+                <path id="hero-line-path" d="M0,6 L400,6" />
+            </svg>
+            <p class="hero__role">Landing Page de Confeitaria em WordPress</p>
+            <p class="hero__pitch">Página única para uma confeitaria que recebia pedidos só pelo Instagram: mostra
+                bolos, doces e kits com preço, e o formulário monta a encomenda e abre o WhatsApp com a mensagem
+                pronta, sem guardar nenhum dado no site. A dona troca foto, preço e produto sozinha, pelo painel e
+                <strong>sem código</strong>. O negócio é fictício: um projeto de demonstração.</p>
+
+            <div class="titleblock titleblock--alt" role="group" aria-label="Ficha técnica">
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Aplicação</span>
+                    <span class="titleblock__value">Confeitaria (Negócio Fictício)</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Tipo</span>
+                    <span class="titleblock__value">Landing Page / Pedidos pelo WhatsApp</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Stack</span>
+                    <span class="titleblock__value">WordPress / AWS Lightsail</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Status</span>
+                    <span class="titleblock__value">Demo Publicada</span>
+                </div>
+            </div>
+
+            <div class="cta-row">
+                <a class="cta-live" href="https://doceatelie.msr-dev.com.br/" target="_blank" rel="noopener">
+                    Ver página ao vivo <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span>
+                </a>
+                <a class="cta-live" href="https://youtu.be/uCPRf9UuQMc" target="_blank" rel="noopener">
+                    Ver vídeo: como editar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre o YouTube em nova aba)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner reveal">
+            <p class="sheet__tag">FOLHA Nº 02 — O DESAFIO</p>
+            <h2>Sair das mensagens do Instagram</h2>
+            <p class="sheet__text">
+                Uma confeiteira que trabalha sozinha recebe encomendas só por mensagem no Instagram. Ela precisa de um
+                lugar para mostrar o cardápio com preço e receber pedidos organizados antes da temporada de festas.
+            </p>
+            <p class="sheet__text">
+                Três exigências guiaram o projeto: <strong>ela mesma atualiza tudo</strong>, porque fotos, preços e
+                produtos mudam com frequência; <strong>o pedido chega no WhatsApp</strong>, onde ela já atende, sem
+                guardar dados de clientes num banco que ela não sabe administrar; e a página precisa ser
+                <strong>rápida e legível no celular</strong>, onde está quase todo o público.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 03 — A SOLUÇÃO</p>
+            <h2>Interface e Funcionalidades</h2>
+            <p class="sheet__text">
+                Uma página única com topo, Sobre mim, cardápio em três categorias, depoimentos e formulário de
+                encomenda, nas cores da logo (rosa claro e dourado). As fotos dos produtos são ilustrativas, geradas
+                por computador.
+            </p>
+
+            <div class="desktop-feature">
+                <img src="img/doceatelie/inicio.webp" width="1200" height="618" alt="Topo da página com a chamada Doces feitos à mão, o botão Fazer encomenda e a foto de um bolo com docinhos">
+                <h3>Topo e Menu</h3>
+                <p>Logo, menu com âncoras para cada seção e o botão "Fazer encomenda". O topo fica fixo na rolagem, e o
+                    botão verde do WhatsApp acompanha a página inteira.</p>
+            </div>
+
+            <div class="desktop-feature">
+                <img src="img/doceatelie/cardapio.webp" width="1200" height="2001" alt="Cardápio com doze produtos em Bolos de Festa, Doces Tradicionais e Kits, cada um com foto, nome, descrição e preço" loading="lazy">
+                <h3>Cardápio Editável</h3>
+                <p>Doze produtos em Bolos de Festa, Doces Tradicionais e Kits, cada um com foto, nome, descrição de uma
+                    linha e preço. Cada card é travado em "só conteúdo": a dona troca o texto, a foto e o preço, mas
+                    não desmonta o layout sem querer.</p>
+            </div>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <img src="img/doceatelie/sobre.webp" width="1200" height="569" alt="Seção Sobre mim com texto curto e foto em círculo com ornamento dourado" loading="lazy">
+                    <h3>Sobre Mim</h3>
+                    <p>Texto curto, com a foto em círculo e o ornamento dourado da identidade visual.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <img src="img/doceatelie/depoimentos.webp" width="1200" height="531" alt="Quatro depoimentos de clientes, cada um com o primeiro nome" loading="lazy">
+                    <h3>Depoimentos</h3>
+                    <p>Quatro cards, também travados, só com o primeiro nome de cada cliente.</p>
+                </div>
+            </div>
+
+            <div class="desktop-feature">
+                <img src="img/doceatelie/encomenda.webp" width="1200" height="1024" alt="Formulário de encomenda com nome, WhatsApp, data da festa e pedido, e o botão Enviar pelo WhatsApp" loading="lazy">
+                <h3>Encomenda pelo WhatsApp, sem Guardar Dados</h3>
+                <p>Nome, WhatsApp, data da festa e o pedido. Um script pequeno valida os campos (inclusive data no
+                    passado), monta a mensagem e abre o WhatsApp com o texto pronto. Nada passa pelo servidor nem fica
+                    salvo no site.</p>
+            </div>
+
+            <div class="mobile-showcase">
+                <div class="mobile-mockup">
+                    <img src="img/doceatelie/mobile-inicio.webp" width="585" height="1050" alt="Topo da página no celular, com o botão de encomenda na primeira tela" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Primeira Tela</h3>
+                        <p>O menu vira um botão de três linhas e o botão de encomenda aparece logo de cara.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/doceatelie/mobile-cardapio.webp" width="585" height="1050" alt="Cardápio no celular com um produto por linha" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Cardápio Empilhado</h3>
+                        <p>As colunas se empilham, um produto por linha, com foto grande e preço em destaque.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/doceatelie/mobile-encomenda.webp" width="585" height="1050" alt="Formulário de encomenda no celular com o botão Enviar pelo WhatsApp" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Pedido no Celular</h3>
+                        <p>Campos grandes, botões com área de toque de 44 px e o WhatsApp abrindo direto no aparelho.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 04 — EDITÁVEL SEM CÓDIGO</p>
+            <h2>A dona atualiza o site sozinha</h2>
+            <p class="sheet__text">
+                "Editável sem código" foi uma decisão de projeto, não um detalhe. A edição acontece no próprio editor
+                do WordPress, clicando direto no que se quer mudar. Para acompanhar, preparei um vídeo curto e um
+                manual rápido com prints: trocar preço e foto, adicionar ou remover um produto, editar um depoimento e
+                desfazer uma alteração.
+            </p>
+
+            <div class="desktop-grid desktop-grid--tres">
+                <div class="desktop-feature">
+                    <img src="img/doceatelie/painel-preco.webp" width="800" height="480" alt="Editor do WordPress com o preço de um produto selecionado para edição" loading="lazy">
+                    <h3>Trocar Preço e Texto</h3>
+                    <p>Clicar no preço e digitar o novo, como num editor de texto comum. Nada muda no site até
+                        clicar em Salvar.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <img src="img/doceatelie/painel-card.webp" width="800" height="480" alt="Card de produto selecionado no editor, com o menu de opções aberto mostrando Duplicar e Excluir" loading="lazy">
+                    <h3>Adicionar ou Remover Produto</h3>
+                    <p>Com o card selecionado, Duplicar cria um produto novo e Excluir remove. Também existe um padrão
+                        de bloco pronto, o "Card de produto".</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <img src="img/doceatelie/painel-revisoes.webp" width="800" height="480" alt="Painel lateral do editor com o item Revisões" loading="lazy">
+                    <h3>Desfazer Depois de Salvar</h3>
+                    <p>O WordPress guarda as versões anteriores da página. O manual mostra como voltar para a versão
+                        que estava boa.</p>
+                </div>
+            </div>
+
+            <div class="cta-row">
+                <a class="cta-live" href="https://youtu.be/uCPRf9UuQMc" target="_blank" rel="noopener">
+                    Assistir ao vídeo tutorial <span aria-hidden="true">↗</span><span class="sr-only"> (abre o YouTube em nova aba)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 05 — O RESULTADO FINAL</p>
+            <h2>A página inteira, no computador e no celular</h2>
+            <p class="sheet__text">
+                Para quem procura um site assim, o que importa é ver a página pronta. Role dentro de cada quadro para
+                ver a página do topo ao rodapé.
+            </p>
+
+            <div class="page-compare">
+                <div class="desktop-feature">
+                    <h3>Computador</h3>
+                    <div class="page-frame" tabindex="0" role="region" aria-label="Página completa no computador (rolável)">
+                        <img src="img/doceatelie/pagina-completa.webp" width="1000" height="3848" alt="Página completa no computador, do topo ao rodapé" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Celular</h3>
+                    <div class="page-frame" tabindex="0" role="region" aria-label="Página completa no celular (rolável)">
+                        <img src="img/doceatelie/mobile-pagina-completa.webp" width="390" height="8799" alt="Página completa no celular, do topo ao rodapé" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <p class="sheet__text">
+                <strong>Por trás, em uma linha:</strong> WordPress num servidor próprio na AWS, com HTTPS, plugin de
+                segurança, atualizações automáticas e backup sem custo.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 06 — DECISÕES</p>
+            <h2>O que eu escolhi e por quê</h2>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <h3>Editor de blocos, sem construtor de páginas</h3>
+                    <p>Usei o editor nativo do WordPress com o tema padrão, em vez do Elementor. Na versão gratuita
+                        dele, cabeçalho, rodapé e formulário são pagos, o site fica mais pesado e fica mais fácil o
+                        cliente desmontar o layout sem querer.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Cards travados, sem tipo de conteúdo próprio</h3>
+                    <p>O cardápio usa blocos comuns travados em "só conteúdo", mais um padrão para novos produtos.
+                        Criar um tipo de post "produto" com campos personalizados seria complexidade sem ganho para
+                        12 produtos, e mais um plugin para manter.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Formulário sem plugin e sem banco</h3>
+                    <p>Um bloco de HTML com poucas linhas de script monta a mensagem e abre o WhatsApp. Plugins de
+                        formulário costumam gravar os envios no banco, o que criaria um cadastro de dados pessoais
+                        (LGPD) que a dona não precisa e não saberia cuidar.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Identidade visual pelo tema</h3>
+                    <p>As cores da marca entraram na paleta do próprio tema, e as fontes são servidas pelo próprio
+                        site, sem conexão com o Google. Assim a dona escolhe as cores da marca em qualquer bloco. O CSS
+                        extra ficou só para o que os blocos não fazem.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Segurança enxuta, sem quebrar o site</h3>
+                    <p>Limite de tentativas de login, XML-RPC fechado, nomes de usuário escondidos, editor de arquivos
+                        desligado, atualizações de segurança automáticas no servidor e HTTPS com renovação testada.
+                        Deixei desligado de propósito o que poderia trancar a dona fora do painel.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Backup sem custo, fora da hospedagem</h3>
+                    <p>Exportação completa do site, guardada no computador e no Google Drive. Snapshots automáticos do
+                        servidor foram descartados: são cobrados por espaço e ficariam no mesmo lugar que o site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 07 — PROBLEMAS REAIS</p>
+            <h2>O que deu errado e como resolvi</h2>
+            <p class="sheet__text">
+                <strong>O formulário mandava os dados para a barra de endereço.</strong> O WordPress altera alguns
+                caracteres de scripts colados no conteúdo, o que quebrava o JavaScript. Sem o script, o navegador
+                enviava o formulário do jeito antigo, com nome e telefone no endereço da página. Reescrevi o script sem
+                esses caracteres e bloqueei o envio se ele falhar: mesmo que algo dê errado, nenhum dado vai para o
+                endereço.
+            </p>
+            <p class="sheet__text">
+                <strong>O backup ficava público.</strong> O plugin de migração protege a pasta de backups com uma regra
+                que este servidor ignora: dava para baixar o arquivo sem login. Descobri testando de fora. Agora a
+                rotina é exportar, baixar, apagar a cópia do servidor e desativar o plugin.
+            </p>
+            <p class="sheet__text">
+                <strong>Uma configuração de segurança "salvava" sem salvar.</strong> Desligar o editor de arquivos pelo
+                plugin falhava em silêncio, porque o arquivo de configuração fica uma pasta acima do site. Defini a
+                opção direto no arquivo, com cópia de segurança antes.
+            </p>
+            <p class="sheet__text">
+                <strong>Atualizações críticas do PHP e do Linux.</strong> O servidor instalava as correções sozinho,
+                mas o kernel novo só vale depois de reiniciar. Fiz um snapshot, reiniciei e conferi que as correções
+                estavam em uso.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 08 — RESULTADOS</p>
+            <h2>O que foi entregue e o que aprendi</h2>
+            <p class="sheet__text">
+                Uma página com 12 produtos editáveis sem código, 4 depoimentos e pedido direto no WhatsApp, com manual
+                e vídeo para a dona. Nenhum dado de visitante guardado no site e nenhum arquivo carregado de outro
+                domínio. Testada em 5 larguras de tela (de 360 a 1920 px), sem rolagem lateral, com letra mínima de
+                14 px e botões com área de toque de 44 px. Cerca de 1 MB por visita, com 14 fotos.
+            </p>
+            <p class="sheet__text">
+                Aprendi que o WordPress é rápido para montar, mas altera o que você cola e tem plugins que falham sem
+                avisar. Conferir o que chega ao visitante, e não só o que foi salvo no painel, evitou dois problemas
+                sérios. E que privacidade começa no que você <em>deixa de coletar</em>: o formulário não salva nada,
+                por isso não há nada a vazar.
+            </p>
+            <p class="sheet__text">
+                Projeto de demonstração: a confeitaria, a dona, os preços e os depoimentos são fictícios. Foto do
+                Sobre mim: "Designed by Magnific".
+            </p>
+
+            <ul class="stacklist">
+                <li>WordPress (editor de blocos)</li>
+                <li>Tema Twenty Twenty-Five</li>
+                <li>HTML / CSS / JavaScript</li>
+                <li>AWS Lightsail</li>
+                <li>Debian / Apache</li>
+                <li>Let's Encrypt (Certbot)</li>
+                <li>All-In-One Security</li>
+                <li>All-in-One WP Migration</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="stamp">
+    <div class="stamp__inner">
+        <img src="img/logo-light.png" width="148" height="121" alt="Selo Mateus Simões da Rosa" class="stamp__logo">
+        <p>Desenvolvido por Mateus Simões da Rosa · Lages, SC · <span id="ano">2026</span></p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7539add96ed4b80a56f3465349fbc16"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
