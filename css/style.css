@@ -657,6 +657,13 @@ ul { list-style: none; margin: 0; padding: 0; }
     .page-compare { grid-template-columns: 3fr 2fr; gap: var(--space-2); }
     .page-frame { max-height: 65vh; }
 }
+/* Duas telas de celular: lado a lado, centralizadas e sem esticar */
+.mobile-showcase--dois { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) {
+    .mobile-showcase--dois { gap: var(--space-2); }
+}
+/* Imagem em pe (folha A4, por exemplo): card mais estreito e centralizado */
+.desktop-feature--estreito { max-width: 560px; margin-left: auto; margin-right: auto; }
 .mobile-hero {
     max-width: 320px;
     margin: 0 auto var(--space-4) auto;
