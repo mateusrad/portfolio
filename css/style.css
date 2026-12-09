@@ -653,6 +653,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .page-frame:focus-visible { outline: 2px solid var(--bp-amber); outline-offset: 2px; }
 .page-frame img { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+.page-frame + p { margin-top: var(--space-2); }
 @media (max-width: 640px) {
     .page-compare { grid-template-columns: 3fr 2fr; gap: var(--space-2); }
     .page-frame { max-height: 65vh; }
