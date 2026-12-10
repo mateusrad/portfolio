@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EscalaFácil — Estudo de Caso | Mateus Simões da Rosa</title>
-    <meta name="description" content="Detalhes do projeto EscalaFácil, app web de controle de escala e banco de horas para profissionais com mais de um vínculo, com importação da escala oficial do setor.">
+    <meta name="description" content="Estudo de caso do EscalaFácil, app web em produção que calcula o banco de horas por vínculo, importa a escala oficial do setor e organiza pedidos de folga e ofícios de uma equipe hospitalar.">
     <link rel="canonical" href="https://portfolio.msr-dev.com.br/escalafacil.html">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="EscalaFácil — Estudo de Caso | Mateus Simões da Rosa">
-    <meta property="og:description" content="Detalhes do projeto EscalaFácil, app web de controle de escala e banco de horas para profissionais com mais de um vínculo, com importação da escala oficial do setor.">
-    <meta property="og:image" content="https://portfolio.msr-dev.com.br/img/escalafacil/calendario-resumo.png">
+    <meta property="og:description" content="App web em produção que calcula o banco de horas por vínculo, importa a escala oficial do setor e organiza pedidos de folga e ofícios de uma equipe hospitalar.">
+    <meta property="og:image" content="https://portfolio.msr-dev.com.br/img/escalafacil/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://portfolio.msr-dev.com.br/escalafacil.html">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -48,11 +50,11 @@
             <svg class="hero__line" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true">
                 <path id="hero-line-path" d="M0,6 L400,6" />
             </svg>
-            <p class="hero__role">Controle de Escala e Banco de Horas para Múltiplos Vínculos</p>
-            <p class="hero__pitch">App web que substituiu uma planilha de controle de plantões: o profissional lança
-                os turnos num calendário e o sistema calcula sozinho horas feitas, horas necessárias e saldo do banco
-                de horas, separadamente por vínculo empregatício. Também importa a escala oficial do setor e a
-                publica para toda a equipe.</p>
+            <p class="hero__role">Escala, Banco de Horas, Folgas e Ofícios de uma Equipe Hospitalar</p>
+            <p class="hero__pitch">App web que substituiu uma planilha de controle de plantões: o profissional vê os
+                turnos num calendário e o sistema calcula sozinho horas feitas, horas necessárias e saldo do banco de
+                horas, separado por vínculo. A escala oficial do setor chega pronta, importada do sistema que a monta,
+                e pedidos de folga e ofícios para a chefia passaram a ter registro dentro do app.</p>
 
             <div class="titleblock titleblock--alt" role="group" aria-label="Ficha técnica">
                 <div class="titleblock__cell">
@@ -78,91 +80,95 @@
     <section class="sheet sheet--alt">
         <div class="sheet__inner reveal">
             <p class="sheet__tag">FOLHA Nº 02 — O DESAFIO</p>
-            <h2>Dois vínculos, uma planilha frágil</h2>
+            <h2>Plantões, dois vínculos e uma planilha frágil</h2>
             <p class="sheet__text">
                 Quem trabalha em turnos (plantões diurnos e noturnos, feriados, horas extras) e tem mais de um vínculo
-                no mesmo hospital precisa saber, a qualquer momento, quantas horas já fez e quantas ainda faltam em
-                cada contrato. Esse controle vivia numa planilha Excel cheia de fórmulas, atualizada à mão.
+                no mesmo hospital precisa saber, a qualquer momento, quantas horas já fez e quantas faltam em cada
+                contrato. Esse controle vivia numa planilha cheia de fórmulas, atualizada à mão.
             </p>
             <p class="sheet__text">
-                Além disso, a chefia do setor envia todo mês a escala oficial em planilha, e cada pessoa transcrevia
-                os próprios plantões. O desafio era automatizar essa importação para a equipe inteira, mantendo os
-                dados de cada pessoa isolados dos outros.
+                Cada pessoa transcrevia os próprios plantões da escala oficial do mês, com risco de erro. O saldo
+                dependia de regras que ninguém queria refazer à mão: regime semanal ou plantão 12x60, feriados,
+                férias, licenças, adicional noturno e teto de horas extras. Pedidos de folga e ofícios para a chefia
+                circulavam em papel ou por mensagem, sem registro de quem pediu o quê. E os dados de cada pessoa
+                precisavam ficar isolados dos colegas, inclusive do administrador do app.
             </p>
         </div>
     </section>
 
     <section class="sheet">
         <div class="sheet__inner">
-            <p class="sheet__tag">FOLHA Nº 03 — A SOLUÇÃO</p>
-            <h2>Interface e Funcionalidades</h2>
+            <p class="sheet__tag">FOLHA Nº 03 — O DIA A DIA DO SERVIDOR</p>
+            <h2>O saldo de horas sempre em dia</h2>
             <p class="sheet__text">
-                No desktop, o calendário mostra o mês inteiro com os turnos de todos os vínculos sobrepostos; no
-                celular, vira uma navegação dia a dia. Nas imagens abaixo, o nome da instituição e os nomes dos
-                colegas na escala foram desfocados.
+                O app está em uso por uma equipe de cerca de 15 pessoas. Os prints abaixo são de um ambiente de
+                demonstração com hospital, pessoas e dados fictícios.
             </p>
 
-            <div class="desktop-feature mt-4">
-                <img src="img/escalafacil/calendario-resumo.webp" width="1200" height="504" alt="Painel de totais de horas por vínculo">
-                <h3>Painel de Totais por Vínculo</h3>
-                <p>Dias úteis, carga horária, horas necessárias, horas feitas e saldo de cada vínculo, recalculados na
-                    hora a partir dos turnos lançados. Nada fica pré-calculado no banco, então qualquer edição aparece
-                    no saldo na mesma hora. Suporta regime semanal e plantão 12x60, feriados (inclusive os móveis,
-                    calculados a partir da data da Páscoa), férias, licenças e adicional noturno.</p>
-            </div>
-
             <div class="desktop-feature">
-                <img src="img/escalafacil/calendario-mes.webp" width="1200" height="536" alt="Calendário mensal com os turnos lançados">
-                <h3>Calendário do Mês</h3>
-                <p>Turnos coloridos por subsetor e identificados pelo vínculo, com detecção de conflito de horário mesmo
-                    entre empregos diferentes e exportação direta para o Google Agenda (reexportar atualiza o evento
-                    em vez de duplicar).</p>
+                <img src="img/escalafacil/calendario-mes.webp" width="1200" height="998" alt="Calendário de dezembro com o painel de totais do vínculo no topo e os turnos coloridos por subsetor">
+                <h3>Painel de Totais e Calendário do Mês</h3>
+                <p>Dias úteis, carga horária, horas extras, horas necessárias, horas feitas e saldo, recalculados na
+                    hora a partir dos turnos. Regime semanal e plantão 12x60, feriados (inclusive os móveis, calculados
+                    pela data da Páscoa), férias, licenças e adicional noturno. Os turnos aparecem coloridos por
+                    subsetor, com detecção de conflito de horário entre empregos diferentes e exportação para o Google
+                    Agenda (reexportar atualiza o evento em vez de duplicar).</p>
             </div>
 
-            <div class="desktop-feature">
-                <img src="img/escalafacil/escala-setor.webp" width="1200" height="537" alt="Grade da Escala do Setor, com nomes desfocados">
-                <h3>Escala do Setor</h3>
-                <p>A planilha oficial enviada pela chefia é importada pelo admin: o app casa os nomes da planilha com a
-                    conta de cada pessoa por um dicionário de apelidos, grava os turnos de todo mundo e publica uma
-                    grade só-leitura para qualquer colega do setor conferir, inclusive quem ainda não usa o app. A
-                    importação substitui só o que veio da planilha anterior, então uma escala corrigida sobrescreve a
-                    provisória sem apagar o que cada um lançou manualmente.</p>
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <img src="img/escalafacil/editar-turno.webp" width="1200" height="750" alt="Janela de edição de um turno com horário de entrada e saída" loading="lazy">
+                    <h3>Ajuste do Turno</h3>
+                    <p>Editar, duplicar ou excluir um turno. "Entrada agora" e "Saída agora" corrigem o horário real
+                        enquanto o plantão acontece.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <img src="img/escalafacil/pedir-folga.webp" width="1200" height="750" alt="Tela Pedir Folga com os dias de janeiro e os períodos manhã, tarde e noite marcados" loading="lazy">
+                    <h3>Pedido de Folga</h3>
+                    <p>O servidor marca manhã, tarde ou noite nos dias do mês seguinte, com uma observação opcional e o
+                        aviso para não informar motivo de saúde.</p>
+                </div>
             </div>
 
-            <div class="desktop-feature">
-                <img src="img/escalafacil/admin.webp" width="1200" height="434" alt="Área administrativa com cadastros e ferramentas de suporte">
-                <h3>Administração</h3>
-                <p>Cadastro de instituições, vínculos, setores, tipos de turno, feriados e férias, além de ferramentas
-                    de suporte para corrigir dados na conta de outro usuário, com registro de alterações e sem precisar
-                    mexer no banco diretamente.</p>
-            </div>
-
-            <h3 style="text-align: center; margin-bottom: 2rem;">Versão Mobile (PWA)</h3>
+            <h3 style="text-align: center; margin-bottom: 2rem;">No Celular (PWA)</h3>
+            <p class="sheet__text">
+                É onde a equipe mais usa o app, no intervalo do plantão. Abaixo de 640 px, o calendário do mês vira
+                uma navegação dia a dia, e o app pode ser instalado na tela inicial.
+            </p>
 
             <div class="mobile-showcase">
                 <div class="mobile-mockup">
-                    <img src="img/escalafacil/mobile-calendario.webp" width="520" height="1167" alt="Calendário dia a dia no celular">
+                    <img src="img/escalafacil/mobile-calendario.webp" width="480" height="1039" alt="Calendário dia a dia no celular, com o resumo de horas, o turno do dia e a anotação do dia" loading="lazy">
                     <div class="mobile-content">
                         <h3>Calendário Dia a Dia</h3>
-                        <p>Abaixo de 640px, o grid do mês vira uma navegação turno a turno, com um resumo enxuto de
-                            horas por vínculo.</p>
+                        <p>Resumo de horas, o turno do dia e a anotação pessoal, que só a própria pessoa lê e que vira
+                            um relatório do mês em PDF.</p>
                     </div>
                 </div>
 
                 <div class="mobile-mockup">
-                    <img src="img/escalafacil/mobile-escala-setor.webp" width="520" height="1425" alt="Escala do Setor no celular, com nomes desfocados">
+                    <img src="img/escalafacil/mobile-escala-setor.webp" width="480" height="1039" alt="Escala do setor no celular, por área e turno" loading="lazy">
                     <div class="mobile-content">
-                        <h3>Escala no Celular</h3>
-                        <p>A mesma grade oficial do setor, adaptada para a tela pequena.</p>
+                        <h3>Escala do Setor</h3>
+                        <p>A grade oficial do mês por área e turno, para conferir quem está em cada plantão.</p>
                     </div>
                 </div>
 
                 <div class="mobile-mockup">
-                    <img src="img/escalafacil/mobile-vinculos.webp" width="520" height="1320" alt="Cadastro de vínculos no celular">
+                    <img src="img/escalafacil/mobile-pedir-folga.webp" width="480" height="1039" alt="Pedido de folga no celular, com manhã, tarde e noite em cada dia" loading="lazy">
                     <div class="mobile-content">
-                        <h3>Configuração de Vínculos</h3>
-                        <p>Regime semanal ou plantão 12x60, carga diária, teto de horas extras e setor de cada
-                            emprego.</p>
+                        <h3>Pedir Folga</h3>
+                        <p>Os três períodos de cada dia empilhados para caber na tela pequena.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/escalafacil/mobile-menu.webp" width="480" height="1039" alt="Menu lateral do app no celular" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Menu por Perfil</h3>
+                        <p>O servidor vê só as próprias telas e cadastros. Chefia e administrador ganham as áreas de
+                            gestão.</p>
                     </div>
                 </div>
             </div>
@@ -171,24 +177,155 @@
 
     <section class="sheet sheet--alt">
         <div class="sheet__inner">
-            <p class="sheet__tag">FOLHA Nº 04 — ARQUITETURA</p>
-            <h2>Sem framework, sem build, sem servidor</h2>
+            <p class="sheet__tag">FOLHA Nº 04 — A ESCALA DO SETOR</p>
+            <h2>Um sistema monta a escala, o outro só a lê</h2>
             <p class="sheet__text">
-                HTML, CSS e JavaScript puro com módulos ES nativos, sem nenhuma dependência de NPM nem etapa de build.
-                O login é com Google via Firebase Authentication, os dados ficam no Cloud Firestore isolados por
-                usuário pelas regras de segurança (que também validam o formato de cada turno gravado), e a
-                hospedagem é no Firebase Hosting. Bibliotecas pesadas, como o leitor de planilhas, só são carregadas
-                na tela que precisa delas. O cálculo de horas fica em funções puras cobertas por testes automatizados.
+                A escala do mês é montada no EscalaPro, outro sistema. O EscalaFácil lê o arquivo que ele exporta,
+                grava os turnos na conta de cada pessoa e publica a escala para toda a equipe, inclusive para quem
+                ainda não usa o app.
+            </p>
+
+            <div class="desktop-feature">
+                <img src="img/escalafacil/escala-oficial.webp" width="1200" height="750" alt="Escala oficial do mês com nome, cargo, matrícula e os turnos de cada dia" loading="lazy">
+                <h3>Escala Oficial</h3>
+                <p>No formato do documento do hospital: em cima as horas normais, embaixo os plantões extras de cada
+                    dia, com a linha de quem está vendo em destaque.</p>
+            </div>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <img src="img/escalafacil/escala-setor.webp" width="1200" height="750" alt="Grade da escala do setor por área e turno" loading="lazy">
+                    <h3>Grade por Área e Turno</h3>
+                    <p>Só leitura, separada por área, para qualquer colega conferir.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <img src="img/escalafacil/afastamentos.webp" width="1200" height="630" alt="Quadro anual de afastamentos com férias e licenças em barras por mês" loading="lazy">
+                    <h3>Afastamentos do Ano</h3>
+                    <p>Férias e licenças da equipe num quadro anual, com o total de afastados em cada mês.</p>
+                </div>
+            </div>
+
+            <div class="desktop-feature desktop-feature--estreito">
+                <img src="img/escalafacil/importar-previa.webp" width="1050" height="382" alt="Prévia da importação do arquivo do EscalaPro, com o número de turnos e pessoas antes de confirmar" loading="lazy">
+                <h3>Importação com Prévia</h3>
+                <p>O arquivo é lido e mostrado antes de gravar: quem será atualizado, horas extras por vínculo e os
+                    turnos. Os nomes são casados com a conta de cada pessoa por um dicionário de nomes. Uma escala
+                    definitiva sobrescreve a provisória sem apagar o que cada um lançou à mão.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 05 — A CHEFIA</p>
+            <h2>Pedidos com registro, em vez de papel e mensagem</h2>
+            <p class="sheet__text">
+                A chefia do setor tem telas de gestão: vê os pedidos de folga num calendário, lança férias e licenças,
+                recebe os ofícios e bloqueia contas. O administrador cuida da importação e da manutenção, sem ler
+                pedidos, ofícios nem anotações dos colegas.
+            </p>
+
+            <div class="desktop-feature">
+                <img src="img/escalafacil/folgas-solicitadas.webp" width="1200" height="1388" alt="Folgas solicitadas em janeiro, num calendário com os pedidos de cada funcionário e destaque para o dia com 3 pessoas" loading="lazy">
+                <h3>Folgas Solicitadas</h3>
+                <p>Todos os pedidos do mês num calendário, com destaque para os dias em que 3 pessoas ou mais pediram
+                    folga e a opção de destacar um funcionário. A chefia encerra os pedidos quando vai montar a escala
+                    e exporta tudo para o EscalaPro.</p>
+            </div>
+
+            <div class="desktop-feature desktop-feature--estreito">
+                <img src="img/escalafacil/oficios-recebidos.webp" width="1095" height="440" alt="Ofício recebido pela chefia, com os botões Baixar PDF, Devolver e Encaminhado" loading="lazy">
+                <h3>Ofícios</h3>
+                <p>O servidor preenche só os campos variáveis dos modelos do hospital e baixa o PDF ou envia à chefia,
+                    que numera, conduz no sistema oficial de processos e responde "encaminhado" ou "devolver com
+                    motivo". O conteúdo some do app ao ser encaminhado, e tudo é apagado em 30 dias. (A sigla do
+                    hospital no número do ofício foi desfocada.)</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 06 — DECISÕES</p>
+            <h2>O que eu escolhi e por quê</h2>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <h3>Sem framework, sem build, sem servidor</h3>
+                    <p>HTML, CSS e JavaScript puro com módulos ES, e Firebase para login, banco e hospedagem, no plano
+                        gratuito. Para uma equipe pequena, isso mantém o custo zero e qualquer correção sobe em
+                        minutos.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Saldo calculado na hora, nunca gravado</h3>
+                    <p>O cálculo de horas fica em funções puras cobertas por testes. Qualquer edição aparece no saldo na
+                        mesma hora, e não existe total "velho" no banco para ficar fora de sincronia.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>A permissão está nas regras do banco</h3>
+                    <p>Os dados de cada pessoa ficam separados por conta, e as regras do Firestore conferem quem pode
+                        ler e gravar cada coleção e o formato de cada turno. As cópias públicas (escala e afastamentos)
+                        levam só o mínimo necessário.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>O administrador também não lê o que não precisa</h3>
+                    <p>Numa revisão de acessos, o administrador (um colega da equipe) perdeu a leitura de pedidos de
+                        folga, ofícios e anotações dos outros: ele só consegue apagar, sem ler. A chefia ficou com as
+                        telas que são de gestão.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Integração por arquivo versionado</h3>
+                    <p>A importação passou a aceitar só o arquivo do EscalaPro (antes era a planilha da chefia), com
+                        formato versionado, prévia, alertas e nada gravado até confirmar. Montar e distribuir a escala
+                        ficou fora do escopo de propósito.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>O ofício sai do app quando cumpre o papel</h3>
+                    <p>O app não guarda o processo: ao marcar "encaminhado", o conteúdo é apagado e o trâmite segue no
+                        sistema oficial do estado. Menos dado pessoal parado, menos risco.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 07 — RESULTADOS</p>
+            <h2>Qualidade, produção e o que aprendi</h2>
+            <p class="sheet__text">
+                Mais de 270 testes unitários (cálculo de horas, importação, pedidos de folga, ofícios, menus) e 80
+                testes das regras de segurança no emulador do Firestore, cobrindo quem pode e quem não pode ler e
+                gravar cada coleção. Passou por revisões externas técnica e de conformidade com a LGPD, tratadas item
+                a item. Os prints deste estudo são gerados automaticamente, por script, num ambiente de demonstração
+                com uma equipe fictícia.
+            </p>
+            <p class="sheet__text">
+                Aprendi que a regra de negócio de escala (12x60, feriado móvel, adicional noturno, férias no meio do
+                mês) é a maior parte do trabalho e precisa de testes próprios. Que, no Firebase, as regras de
+                segurança são o backend das permissões, e testá-las é tão importante quanto testar o código. E que
+                privacidade inclui o administrador: o desenho de acessos parte de "quem precisa ver isto?", não de
+                "quem manda no app".
+            </p>
+            <p class="sheet__text">
+                O código é privado e o repositório não contém dados reais da equipe. Posso mostrar o sistema
+                funcionando numa conversa, com dados fictícios.
             </p>
 
             <ul class="stacklist">
                 <li>JavaScript (ES Modules)</li>
                 <li>Firebase Authentication</li>
-                <li>Cloud Firestore</li>
+                <li>Cloud Firestore + regras</li>
                 <li>Firebase Hosting</li>
                 <li>Google Calendar API</li>
-                <li>Importação .xlsx / .ods</li>
                 <li>PWA Instalável</li>
+                <li>node --test</li>
+                <li>Testes das regras no emulador</li>
             </ul>
         </div>
     </section>
