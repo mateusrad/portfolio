@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrinho — Estudo de Caso | Mateus Simões da Rosa</title>
+    <meta name="description" content="Vitrine digital por assinatura para pequenos vendedores: o cliente escolhe, marca uma data possível, paga e acompanha o pedido, sem a negociação manual no WhatsApp. Multi-loja, com isolamento entre lojas testado.">
+    <link rel="canonical" href="https://portfolio.msr-dev.com.br/vitrinho.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Vitrinho — Estudo de Caso | Mateus Simões da Rosa">
+    <meta property="og:description" content="Vitrine digital que automatiza a negociação do WhatsApp: datas possíveis, pagamento direto na conta da vendedora e acompanhamento do pedido.">
+    <meta property="og:image" content="https://portfolio.msr-dev.com.br/img/vitrinho/og-image.jpg">
+    <meta property="og:url" content="https://portfolio.msr-dev.com.br/vitrinho.html">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap"></noscript>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="seal" href="index.html" aria-label="Início">
+            <img src="img/logo-amber.png" width="148" height="121" alt="Logo Mateus Simões da Rosa" class="seal__logo">
+        </a>
+        <nav class="topnav" aria-label="Navegação principal">
+            <a href="index.html#projetos"><span>←</span> Voltar ao Portfólio</a>
+        </nav>
+    </div>
+</header>
+
+<main id="conteudo">
+
+    <section class="hero" id="topo">
+        <div class="hero__grid-overlay" aria-hidden="true"></div>
+        <div class="hero__inner">
+            <p class="eyebrow">FOLHA Nº 01 — DETALHES DO PROJETO</p>
+            <h1 class="hero__name">Vitrinho</h1>
+            <svg class="hero__line" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true">
+                <path id="hero-line-path" d="M0,6 L400,6" />
+            </svg>
+            <p class="hero__role">Vitrine Digital que Automatiza a Negociação do WhatsApp</p>
+            <p class="hero__pitch">Produto próprio, por assinatura: cada vendedora ganha um link de loja. O cliente
+                escolhe os produtos, marca uma data possível, responde às perguntas do produto, paga e acompanha o
+                pedido, <strong>sem a vendedora negociar tudo no WhatsApp</strong>. Um só sistema atende várias lojas.
+                Os prints são de uma loja fictícia.</p>
+
+            <div class="titleblock titleblock--alt" role="group" aria-label="Ficha técnica">
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Aplicação</span>
+                    <span class="titleblock__value">Pequenos Vendedores Autônomos</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Tipo</span>
+                    <span class="titleblock__value">Produto Próprio / Multi-loja</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Stack</span>
+                    <span class="titleblock__value">Django / PostgreSQL / PWA</span>
+                </div>
+                <div class="titleblock__cell">
+                    <span class="titleblock__label">Status</span>
+                    <span class="titleblock__value">Em Piloto Fechado</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner reveal">
+            <p class="sheet__tag">FOLHA Nº 02 — O DESAFIO</p>
+            <h2>A mesma conversa, todo dia</h2>
+            <p class="sheet__text">
+                Doceiras, confeiteiras, quem faz cestas ou marmitas divulga no Instagram, mas fecha a venda no WhatsApp:
+                qual o preço, tem para tal data, qual o endereço, como eu pago. Cada cliente é atendida uma por vez,
+                e enquanto uma é atendida, outra cansa de esperar. Combinar data e capacidade de produção de cabeça
+                gera erro, e conferir o Pix e cobrar quem sumiu toma tempo.
+            </p>
+            <p class="sheet__text">
+                E quem vende não é técnica: se a vendedora precisar do desenvolvedor para cadastrar, configurar ou pedir
+                ajuda, o produto falhou, e uma mensalidade baixa deixa de fechar a conta.
+            </p>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 03 — A VITRINE</p>
+            <h2>O que o cliente vê</h2>
+            <p class="sheet__text">
+                Duas pontas no mesmo sistema: a vitrine, para o cliente, e o painel, para a vendedora. As duas foram
+                pensadas primeiro para uma tela de celular de 390 px.
+            </p>
+
+            <div class="mobile-showcase">
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/vitrine.webp" width="480" height="1039" alt="Vitrine da loja no celular com cabeçalho na cor da loja, busca, categorias e produtos" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Vitrine com Link Próprio</h3>
+                        <p>Cabeçalho na cor da loja, busca, categorias, selo de esgotado e carrinho fixo no rodapé.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/perguntas-do-produto.webp" width="480" height="1039" alt="Carrinho com perguntas do produto, como nome do aniversariante e texto da dedicatória" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Perguntas por Produto</h3>
+                        <p>Nome do aniversariante, texto da dedicatória: o cliente responde ao pedir, e a vendedora não
+                            precisa perguntar depois.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/data-e-periodo.webp" width="480" height="1039" alt="Escolha da entrega e da data, com aviso de que o bolo precisa de 3 dias de antecedência" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Só Datas Possíveis</h3>
+                        <p>O calendário mostra só os dias de trabalho, respeitando a antecedência do item mais
+                            exigente. O servidor confere de novo.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/pedido-pagamento.webp" width="480" height="1039" alt="Pedido registrado com pagamento por Pix e o andamento em quatro etapas; o QR Code e o código Pix estão desfocados" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Pagamento e Andamento</h3>
+                        <p>Pix com QR Code e copia e cola, e o andamento em 4 etapas numa página que só o cliente
+                            acessa. (Código Pix desfocado no print.)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="desktop-feature">
+                <img src="img/vitrinho/vitrine-desktop.webp" width="1200" height="750" alt="Vitrine da loja no computador" loading="lazy">
+                <h3>No Computador</h3>
+                <p>A mesma vitrine se adapta a telas largas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 04 — O PAINEL</p>
+            <h2>O que a vendedora usa, pelo celular</h2>
+            <p class="sheet__text">
+                Pedidos organizados pela data de entrega, com um botão só para o próximo passo: confirmar, marcar como
+                pago ou entregar. Se precisar perguntar algo, a vendedora pergunta dentro do pedido, e o cliente
+                responde pela página dele, sem conversa solta.
+            </p>
+
+            <div class="mobile-showcase">
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/painel-inicio.webp" width="480" height="1039" alt="Início do painel com faturamento da semana, pedidos do dia e limite de pedidos" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Início do Painel</h3>
+                        <p>Faturamento da semana, pedidos de hoje e o limite de pedidos por dia, ajustável ali mesmo.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/pedido-detalhe.webp" width="480" height="1039" alt="Detalhe de um pedido novo com o botão Confirmar pedido" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Um Botão por Passo</h3>
+                        <p>O detalhe do pedido mostra só a próxima ação, com pagamento, cliente e entrega logo abaixo.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/divulgar-produto.webp" width="480" height="1039" alt="Cadastro do produto com código e link curto para divulgar" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Divulgar o Produto</h3>
+                        <p>Cada produto tem código e link curto, com o logo da loja na prévia do WhatsApp, para ligar o
+                            post do Instagram ao produto.</p>
+                    </div>
+                </div>
+
+                <div class="mobile-mockup">
+                    <img src="img/vitrinho/caixa.webp" width="480" height="1039" alt="Aba Caixa com as entradas da semana" loading="lazy">
+                    <div class="mobile-content">
+                        <h3>Caixa</h3>
+                        <p>O que entrou na semana ou no mês, calculado só a partir de pedidos pagos ou entregues.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mobile-mockup mobile-hero">
+                <img src="img/vitrinho/automacao.webp" width="480" height="948" alt="Configuração da automação com opções de pausar vendas, confirmar pedidos sozinho e só confirmar se pago online" loading="lazy">
+                <div class="mobile-content">
+                    <h3>Automação Definida pela Vendedora</h3>
+                    <p>Tudo vem desligado. Ela liga só o que quiser: confirmar sozinho, só se pago online, limite de
+                        pedidos por dia, pausar vendas. Pedido que não cabe nas regras não é recusado: fica "a
+                        confirmar", esperando a decisão dela.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 05 — DECISÕES</p>
+            <h2>O que eu escolhi e por quê</h2>
+
+            <div class="desktop-grid">
+                <div class="desktop-feature">
+                    <h3>Isolamento entre lojas feito no centro</h3>
+                    <p>Toda consulta passa por um filtro central pela loja da requisição, que falha fechado quando não
+                        sabe qual é. No painel, a loja vem sempre do usuário logado, nunca do endereço, e um objeto de
+                        outra loja responde "não encontrado". Lembrar de filtrar em cada tela funciona até o dia em que
+                        alguém esquece. Há testes de acesso cruzado entre lojas.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>O servidor recalcula tudo</h3>
+                    <p>Preço, disponibilidade, frete, pedido mínimo, antecedência, data e total saem do banco no
+                        momento do pedido; o que vem do navegador é ignorado. Nome e preço dos itens são copiados para o
+                        pedido, então mudar o produto depois não altera pedidos antigos.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Pagamento direto na conta da vendedora</h3>
+                    <p>Cada vendedora conecta a própria conta (Mercado Pago ou InfinitePay), sem comissão do sistema. O
+                        aviso automático do provedor nunca é confiado sozinho: ele só dispara uma consulta, que confere o
+                        valor contra o total do pedido. Uma conta única recebendo e repassando traria responsabilidade
+                        sobre o dinheiro dos outros.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Reserva de data com cronômetro</h3>
+                    <p>Com pagamento online, o pedido nasce "aguardando pagamento" e o cliente tem 10 minutos. Vencido,
+                        ele some e libera a vaga. Só pedido pago, ou dentro do prazo, ocupa a capacidade do dia, e a data
+                        é conferida antes de cobrar.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Privacidade que muda o produto</h3>
+                    <p>O campo livre de observação foi trocado por perguntas curtas criadas pela vendedora, sem links
+                        nem documentos, com aviso para não informar dados de saúde: o campo livre vira depósito de dado
+                        sensível. Os dados pessoais do pedido são anonimizados depois de 12 meses.</p>
+                </div>
+
+                <div class="desktop-feature">
+                    <h3>Segurança pensando em quem quer abusar</h3>
+                    <p>Limite de tentativas no checkout e no login, armadilha contra robô, imagem enviada reprocessada
+                        (sem a localização GPS da foto) e senha pedida de novo, com aviso por e-mail, para trocar a chave
+                        Pix ou o WhatsApp: quem invade uma conta tenta desviar pagamentos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sheet sheet--alt">
+        <div class="sheet__inner">
+            <p class="sheet__tag">FOLHA Nº 06 — RESULTADOS</p>
+            <h2>Qualidade, piloto e o que aprendi</h2>
+            <p class="sheet__text">
+                Mais de 1.200 testes automatizados (sucesso, falta de permissão e dado inválido), com lint e CI a cada
+                alteração. Deploy automático no meu servidor de homologação, com backup criptografado e restauração
+                testada, e um pagamento real por Pix confirmado ali. Passou por revisões externas técnica, de
+                conformidade legal e de design, tratadas item a item. Está em piloto fechado, por convite, com poucas
+                vendedoras, até fevereiro de 2027.
+            </p>
+            <p class="sheet__text">
+                Aprendi que multi-loja é decisão de desenho, não de tela: isolar no centro e testar o acesso cruzado
+                desde o começo evitou a classe inteira de erros do tipo "a loja A viu o pedido da loja B". Que quem
+                vende não ser técnica é requisito: cada tarefa que exige o desenvolvedor é falha do produto. E que o
+                aviso do provedor de pagamento só avisa; quem decide que o pagamento é verdadeiro é a consulta feita
+                pelo servidor.
+            </p>
+            <p class="sheet__text">
+                O código é privado e os prints são de uma loja fictícia. Posso mostrar o sistema funcionando numa
+                conversa.
+            </p>
+
+            <ul class="stacklist">
+                <li>Python / Django</li>
+                <li>PostgreSQL</li>
+                <li>HTML / CSS / JavaScript</li>
+                <li>PWA com notificações</li>
+                <li>Mercado Pago / InfinitePay</li>
+                <li>AWS SES</li>
+                <li>pytest / ruff</li>
+                <li>Docker / Caddy</li>
+                <li>GitHub Actions</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="stamp">
+    <div class="stamp__inner">
+        <img src="img/logo-light.png" width="148" height="121" alt="Selo Mateus Simões da Rosa" class="stamp__logo">
+        <p>Desenvolvido por Mateus Simões da Rosa · Lages, SC · <span id="ano">2026</span></p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7539add96ed4b80a56f3465349fbc16"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

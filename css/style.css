@@ -629,6 +629,8 @@ ul { list-style: none; margin: 0; padding: 0; }
     line-height: 1.4;
 }
 .mobile-showcase + .desktop-grid { margin-top: var(--space-4); }
+.mobile-showcase + .desktop-feature,
+.mobile-showcase + .mobile-mockup { margin-top: var(--space-4); }
 /* Seis telas: 3 por linha no computador e 2 no celular, sem sobrar uma sozinha */
 .mobile-showcase--seis { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) {
